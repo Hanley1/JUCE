@@ -231,7 +231,16 @@ struct InAppPurchases::Pimpl
             jassert ([products count] == 1);
 
             auto* product = products[0];
-            auto payment = [SKPayment paymentWithProduct: product];
+            // Audible Genius edit: tag the payment with applicationUsername when one is set.
+            SKPayment* payment = [SKPayment paymentWithProduct: product];
+
+            if (owner.applicationUsername.isNotEmpty())
+            {
+                SKMutablePayment* mutablePayment = [SKMutablePayment paymentWithProduct: product];
+                mutablePayment.applicationUsername = juceStringToNS (owner.applicationUsername);
+                payment = mutablePayment;
+            }
+
             [[SKPaymentQueue defaultQueue] addPayment: payment];
         }
         else

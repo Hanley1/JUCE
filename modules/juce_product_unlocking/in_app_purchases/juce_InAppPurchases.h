@@ -280,6 +280,13 @@ public:
     }
     /** @endcond */
 
+    /** Audible Genius edit (see AG-CUSTOMIZATIONS.md): iOS only. When non-empty, the next
+        purchaseProduct() payment carries this as its applicationUsername, which Apple passes
+        back to a server as the transaction's appAccountToken (it must be a UUID for that).
+        Set it BEFORE calling purchaseProduct() (the payment is built after JUCE's own product
+        lookup) and clear it again for purchases that should not carry it. Ignored elsewhere. */
+    String applicationUsername;
+
 private:
     //==============================================================================
     /** @cond */

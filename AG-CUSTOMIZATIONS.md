@@ -32,6 +32,17 @@ drop it and take JUCE's version).
 - **Retire when:** we update to JUCE 8.0.13 or later. It IS upstream there, so `survived` will
   show these lines as present (or harmlessly reworded). Expected; just confirm and delete this entry.
 
+### In-app purchases: tag a payment with an applicationUsername (iOS)
+- `modules/juce_product_unlocking/in_app_purchases/juce_InAppPurchases.h`
+- `modules/juce_product_unlocking/native/juce_InAppPurchases_ios.cpp`
+- **What:** `InAppPurchases::applicationUsername` (a public `String`, empty by default). When set,
+  `startPurchase` builds an `SKMutablePayment` and sets `applicationUsername` on it. Other platforms ignore it.
+- **Why:** Rent to Own (Syntorial Story 13.5). Apple passes `applicationUsername` back to our server as the
+  transaction's `appAccountToken` when it is a UUID; it lets the server match a rental to an install.
+  Upstream's `[SKPayment paymentWithProduct:]` has no way to set it.
+- **Used by:** Syntorial iPad (`ApplePackStore::buyRental` sets it, `buy` for packs clears it).
+- **Retire when:** upstream exposes an application username / appAccountToken on `purchaseProduct`.
+
 ### iOS deep links reach the app
 - `modules/juce_gui_basics/native/juce_Windowing_ios.mm`
 - **What:** the scene delegate forwards `openURLContexts` (cold start and while running) to
