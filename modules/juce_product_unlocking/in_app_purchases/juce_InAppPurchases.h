@@ -93,6 +93,11 @@ public:
         /** Android only: purchase token that should be used to consume purchase, provided that In-App product
             is consumable. */
         String purchaseToken;
+
+        /** iOS only, restored purchases only (empty otherwise): the orderId of the ORIGINAL transaction.
+            For a restore, `orderId` is the id of the restore transaction, which differs from the id of
+            the payment that was first made. */
+        String originalOrderId;
     };
 
     //==============================================================================

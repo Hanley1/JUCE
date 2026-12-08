@@ -289,6 +289,9 @@ struct InAppPurchases::Pimpl
 
         Purchase purchase { orderId, productId, packageName, purchaseTime, {} };
 
+        if (transaction.transactionState == SKPaymentTransactionStateRestored && transaction.originalTransaction != nil)
+            purchase.originalOrderId = nsStringToJuce (transaction.originalTransaction.transactionIdentifier);
+
         Array<Download*> downloads;
 
         // If transaction failed or there are no downloads, finish the transaction immediately, otherwise

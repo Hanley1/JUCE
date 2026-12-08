@@ -43,6 +43,16 @@ drop it and take JUCE's version).
 - **Used by:** Syntorial iPad (`ApplePackStore::buyRental` sets it, `buy` for packs clears it).
 - **Retire when:** upstream exposes an application username / appAccountToken on `purchaseProduct`.
 
+### In-app purchases: restored purchases report the original transaction id (iOS)
+- `modules/juce_product_unlocking/in_app_purchases/juce_InAppPurchases.h`
+- `modules/juce_product_unlocking/native/juce_InAppPurchases_ios.cpp`
+- **What:** `Purchase::originalOrderId` (empty by default). For a restored transaction, `processTransactionFinish`
+  fills it from `transaction.originalTransaction.transactionIdentifier`. `orderId` is unchanged.
+- **Why:** Rent to Own (Syntorial Story 13.5). A restore's own `transactionIdentifier` is a NEW id; the server
+  counted it as an extra payment (sandbox, 2026-12-07). The app claims the original id for a restored rental.
+- **Used by:** Syntorial iPad (`ApplePackStore::purchasesListRestored`, rental branch only).
+- **Retire when:** upstream exposes the original transaction id on restored purchases.
+
 ### iOS deep links reach the app
 - `modules/juce_gui_basics/native/juce_Windowing_ios.mm`
 - **What:** the scene delegate forwards `openURLContexts` (cold start and while running) to
